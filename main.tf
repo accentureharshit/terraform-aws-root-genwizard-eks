@@ -929,8 +929,8 @@ module "genwizard4-elasticache-redis" {
   replication-group-id       = "genwizard4-${var.ClientName}-${var.environment}-redis"
   description                = "ElastiCache Redis for genwizard4-${var.ClientName}-${var.environment}"
   preferred-cluster-az       = var.preferred_cluster_az
-  automatic-failover-enabled = true
-  multi-az                   = true
+  automatic-failover-enabled = false
+  multi-az                   = false
   engine                     = "redis"
   engine-version             = "7.1"
   port                       = 6379
