@@ -339,15 +339,14 @@ module "eks-node-group-assets" {
   desired-size     = "2"
   max-size         = "8"
   min-size         = "2"
-  lt-id            = module.eks-lt-genwizard4-assets.id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4-${var.ClientName}-${var.environment} Assets node group"
 
   default-tags = local.common_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-assets
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
@@ -363,15 +362,14 @@ module "eks-node-group-agents" {
   desired-size     = "5"
   max-size         = "8"
   min-size         = "3"
-  lt-id            = module.eks-lt-genwizard4-agents[0].id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4 Agents node group"
 
   default-tags = local.common_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-agents
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
@@ -387,15 +385,14 @@ module "eks-node-group-km" {
   desired-size     = "2"
   max-size         = "8"
   min-size         = "2"
-  lt-id            = module.eks-lt-genwizard4-km[0].id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4 KM node group"
 
   default-tags = local.common_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-km
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
@@ -410,15 +407,14 @@ module "eks-node-group-system-workload" {
   desired-size     = "2"
   max-size         = "8"
   min-size         = "2"
-  lt-id            = module.eks-lt-genwizard4-system-workload.id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4 System Workload node group"
 
   default-tags = local.common_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-system-workload
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
@@ -434,15 +430,14 @@ module "eks-node-group-re" {
   desired-size     = "2"
   max-size         = "4"
   min-size         = "2"
-  lt-id            = module.eks-lt-genwizard4-re[0].id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4 RE node group"
 
   default-tags = local.re_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-re
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
@@ -458,15 +453,14 @@ module "eks-node-group-agent-manager" {
   desired-size     = "2"
   max-size         = "4"
   min-size         = "2"
-  lt-id            = module.eks-lt-genwizard4-agent-manager[0].id
-  lt-version       = "$Latest"
+  instance-type    = var.node_instance_type
+  disk-size        = var.eks_lt_node_volume_size
   node-group-notes = "genwizard4 Agent Manager node group"
 
   default-tags = local.common_tags
   depends_on = [
     module.eks-cluster,
-    module.eks-node-iam-role-policy-attachment,
-    module.eks-lt-genwizard4-agent-manager
+    module.eks-node-iam-role-policy-attachment
   ]
 }
 
