@@ -1,0 +1,32 @@
+variable "replication-group-id" {}
+variable "description" {}
+variable "preferred-cluster-az" {}
+variable "automatic-failover-enabled" {}
+variable "multi-az" {}
+variable "engine" {}
+variable "engine-version" {}
+variable "port" {}
+variable "parameter-group-name" {}
+variable "node-type" {}
+variable "num-cache-clusters" {}
+variable "subnet-group-name" {}
+variable "security-group-ids" {}
+variable "at-rest-encryption-enabled" {}
+variable "transit-encryption-enabled" {}
+variable "kms-key-id" {}
+variable "apply-immediately" {}
+variable "auto-minor-version-upgrade" {}
+variable "maintenance-window" {}
+variable "snapshot-window" {}
+variable "snapshot-retention-limit" {}
+variable "log-destination" {
+  type        = string
+}
+
+variable "log-destination-type" {}
+variable "log-format" {}
+variable "default-tags" {}
+variable "created-date" {}
+variable "created-by" {}
+variable "auth-token" {}
+#variable "auth-token-update-strategy" {}

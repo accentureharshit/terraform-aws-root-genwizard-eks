@@ -1,0 +1,10 @@
+variable "source-sg-id-agents-node" {}
+variable "source-sg-id-assets-node" {}
+variable "source-sg-id-km-node" {}
+variable "source-sg-id-rds-pg" {}
+variable "source-sg-id-redis" {}
+variable "source-sg-id-system-workload-node" {}
+variable "source-sg-id-genwizard" {}
+variable "source-sg-id-eks" {}
+variable "source-sg-id-efs" {}
+variable "source-sg-id-alb" {}

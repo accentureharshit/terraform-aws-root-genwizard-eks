@@ -1,0 +1,7 @@
+Place cluster-autoscaler-*.tgz here.
+On an internet-connected host, run:
+  ./main.sh --mirror-providers
+which downloads the chart automatically. Alternatively download manually:
+  helm repo add autoscaler https://kubernetes.github.io/autoscaler
+  helm repo update
+  helm pull autoscaler/cluster-autoscaler --destination ./
