@@ -495,22 +495,8 @@ module "eks-addon-efs-csi-driver" {
   depends-on       = [module.eks-node-group-assets, module.eks-node-group-agents, module.eks-node-group-km, module.eks-node-group-system-workload, module.eks-node-group-re]
 }
 
-module "eks-addon-metric-server" {
-  source           = "./common-modules/eks/eks-add-on-with-dependson-v2"
-  eks-cluster-name = module.eks-cluster.cluster_name
-  addon-name       = "metrics-server"
-  depends-on       = [module.eks-node-group-assets, module.eks-node-group-agents, module.eks-node-group-km, module.eks-node-group-system-workload, module.eks-node-group-re]
-  configuration-values = jsonencode({
-    tolerations = [
-      {
-        key      = "CriticalAddonsOnly"
-        operator = "Equal"
-        value    = "true"
-        effect   = "NoSchedule"
-      }
-    ]
-  })
-}
+# POC: metrics-server disabled — depends on LB controller webhook which is skipped
+# module "eks-addon-metric-server" { ... }
 
 # ---------------------------------------------------------------------------
 # EKS IAM ACCESS ENTRIES
@@ -546,48 +532,14 @@ module "eks-addon-ebs-csi-driver" {
 }
 
 # ---------------------------------------------------------------------------
-# EKS LOAD BALANCER CONTROLLER
+# EKS LOAD BALANCER CONTROLLER — disabled for POC (webhook conflicts)
 # ---------------------------------------------------------------------------
-module "eks-cluster-lb-controller" {
-  source = "./common-modules/lb_controller"
-
-  providers = {
-    kustomization = kustomization
-  }
-
-  eks-cluster-name              = module.eks-cluster.cluster_name
-  oidc_issuer_url               = module.eks-cluster.cluster_oidc_issuer_url
-  lb-controller-pol-name-prefix = "genwizard4-${var.ClientName}-${var.environment}"
-  lb-controller-iam-role-notes  = "Policy for the AWS Load Balancer Controller that allows it to make calls to AWS APIs on your behalf."
-
-  default-tags = local.common_tags
-}
+# module "eks-cluster-lb-controller" { ... }
 
 # ---------------------------------------------------------------------------
-# EKS CLUSTER AUTOSCALER
+# EKS CLUSTER AUTOSCALER — disabled for POC (depends on LB controller)
 # ---------------------------------------------------------------------------
-module "eks-cluster-autoscaler" {
-  source = "./common-modules/cluster-autoscaler"
-
-  eks-cluster-name  = module.eks-cluster.cluster_name
-  oidc_issuer_url   = module.eks-cluster.cluster_oidc_issuer_url
-  ca-name-prefix    = "genwizard4-${var.ClientName}-${var.environment}"
-  ca-iam-role-notes = "IRSA role for Kubernetes Cluster Autoscaler to manage EKS-managed ASGs."
-  aws_account_id    = data.aws_caller_identity.current.account_id
-  aws_region_name   = data.aws_region.current.name
-
-  default-tags = local.common_tags
-
-  depends_on = [
-    module.eks-node-group-assets,
-    module.eks-node-group-agents,
-    module.eks-node-group-km,
-    module.eks-node-group-system-workload,
-    module.eks-node-group-re,
-    module.eks-node-group-agent-manager,
-    module.eks-oidc-provider,
-  ]
-}
+# module "eks-cluster-autoscaler" { ... }
 
 # ---------------------------------------------------------------------------
 # EFS (genwizard4-re)
