@@ -15,7 +15,7 @@ db_storage_size         = 50
 # ElastiCache Redis
 redis_node_type         = "cache.t3.micro"
 redis_num_node          = 1
-preferred_cluster_az    = ["eu-west-2a", "eu-west-2b"]
+preferred_cluster_az    = ["eu-west-2a"]
 
 # Tags
 CustomerEnterpriseID = "h.b.shukla"

@@ -1,3 +1,7 @@
+data "aws_ssm_parameter" "eks_optimized_ami" {
+  name = "/aws/service/eks/optimized-ami/1.34/amazon-linux-2023/x86_64/standard/recommended/image_id"
+}
+
 locals {
   common_tags = var.accenture ? {
     CustomerEnterpriseID  = var.CustomerEnterpriseID
@@ -180,7 +184,7 @@ module "eks-lt-genwizard4-assets" {
   source = "./common-modules/eks/eks-launch-template"
 
   launch-template-name   = "lt-genwizard4-${var.ClientName}-${var.environment}-assets"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = var.node_instance_type
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -202,7 +206,7 @@ module "eks-lt-genwizard4-agents" {
   count  = local.create_codev ? 1 : 0
 
   launch-template-name   = "lt-genwizard4-${var.ClientName}-${var.environment}-agents"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = var.node_instance_type
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -224,7 +228,7 @@ module "eks-lt-genwizard4-km" {
   count  = local.create_km ? 1 : 0
 
   launch-template-name   = "lt-genwizard4-${var.ClientName}-${var.environment}-km"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = var.node_instance_type
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -245,7 +249,7 @@ module "eks-lt-genwizard4-system-workload" {
   source = "./common-modules/eks/eks-launch-template"
 
   launch-template-name   = "lt-genwizard4-${var.ClientName}-${var.environment}-system-workload"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = var.node_instance_type
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -267,7 +271,7 @@ module "eks-lt-genwizard4-re" {
   count  = local.create_re ? 1 : 0
 
   launch-template-name   = "lt-genwizard4-re-${var.ClientName}-${var.environment}"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = "m5.2xlarge"
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -289,7 +293,7 @@ module "eks-lt-genwizard4-agent-manager" {
   count  = local.create_am_node ? 1 : 0
 
   launch-template-name   = "lt-genwizard4-${var.ClientName}-${var.environment}-agent-manager"
-  ami-id                 = var.eks_ami
+  ami-id                 = data.aws_ssm_parameter.eks_optimized_ami.value
   instance-type          = "m5.2xlarge"
   eks-cluster-name       = module.eks-cluster.cluster_name
   eks-cluster-ca         = module.eks-cluster.cluster_certificate_auth
@@ -522,22 +526,7 @@ module "eks-access-entries" {
   source       = "./common-modules/eks/eks-access-entries"
   cluster_name = module.eks-cluster.cluster_name
 
-  access_entries = [
-    {
-      name              = "TechArch"
-      principal_arn     = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/TechArch"
-      policy_arn        = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-      kubernetes_groups = []
-      eks_access_type   = "STANDARD"
-    },
-    {
-      name              = "SecurityRemediation"
-      principal_arn     = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/SecurityRemediation"
-      policy_arn        = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-      kubernetes_groups = []
-      eks_access_type   = "STANDARD"
-    }
-  ]
+  access_entries = []
 }
 
 # ---------------------------------------------------------------------------
